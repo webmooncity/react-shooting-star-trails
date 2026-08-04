@@ -1,0 +1,293 @@
+:where(.rst-field) {
+  position: absolute;
+  z-index: var(--rst-z-index, 1);
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 2px);
+  contain: paint;
+  opacity: 0;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  pointer-events: none;
+}
+
+.rst-field[data-rst-ready='true'] {
+  opacity: 1;
+}
+
+.rst-star {
+  --rst-star-active-delay: var(--rst-star-delay, 0s);
+  --rst-star-angle: 62deg;
+  --rst-star-distance: 640px;
+  position: absolute;
+  top: var(--rst-star-top, 0);
+  left: var(--rst-star-left, 0);
+  display: block;
+  width: var(--rst-star-width, 360px);
+  height: 1px;
+  border-radius: 999px;
+  background: transparent;
+  transform-origin: right center;
+  backface-visibility: hidden;
+  will-change: transform;
+  animation: rst-shooting-star-travel var(--rst-duration, 21s)
+    cubic-bezier(0.3, 0.3, 0.55, 0.95) var(--rst-star-active-delay)
+    infinite;
+}
+
+.rst-star::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 100%;
+  height: 1px;
+  border-radius: inherit;
+  opacity: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 66%,
+      rgb(255 255 255 / 0.06) 74%,
+      rgb(255 255 255 / 0.48) 91%,
+      #fff 100%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0 18%,
+      rgb(244 245 242 / 0.025) 34%,
+      rgb(244 245 242 / 0.09) 58%,
+      rgb(244 245 242 / 0.26) 78%,
+      rgb(255 255 255 / 0.72) 95%,
+      #fff 100%
+    );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(0 0 0 / 0.18) 6%,
+    rgb(0 0 0 / 0.72) 14%,
+    #000 24%,
+    #000 100%
+  );
+  -webkit-mask-position: right center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(0 0 0 / 0.18) 6%,
+    rgb(0 0 0 / 0.72) 14%,
+    #000 24%,
+    #000 100%
+  );
+  mask-position: right center;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.22));
+  transform: translateY(-50%);
+  will-change: opacity, mask-size;
+  animation: rst-shooting-star-tail var(--rst-duration, 21s)
+    linear var(--rst-star-active-delay) infinite;
+}
+
+.rst-star::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0;
+  background: #fff;
+  box-shadow:
+    0 0 4px 1px rgb(255 255 255 / 0.88),
+    0 0 11px 3px rgb(255 255 255 / 0.28);
+  transform: translateY(-50%);
+  will-change: opacity, transform;
+  animation: rst-shooting-star-head var(--rst-duration, 21s)
+    ease-in-out var(--rst-star-active-delay) infinite;
+}
+
+@keyframes rst-shooting-star-travel {
+  0%,
+  4% {
+    transform: rotate(var(--rst-star-angle))
+      translate3d(0, 0, 0) scaleX(0.45);
+  }
+
+  99.2%,
+  100% {
+    transform: rotate(var(--rst-star-angle))
+      translate3d(var(--rst-star-distance), 0, 0) scaleX(1);
+  }
+}
+
+@keyframes rst-shooting-star-tail {
+  0%,
+  4% {
+    opacity: 0;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+  8% {
+    opacity: 0.62;
+  }
+
+  18% {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+  30% {
+    -webkit-mask-size: 94% 100%;
+    mask-size: 94% 100%;
+  }
+
+  42% {
+    -webkit-mask-size: 86% 100%;
+    mask-size: 86% 100%;
+  }
+
+  54% {
+    opacity: 0.44;
+    -webkit-mask-size: 76% 100%;
+    mask-size: 76% 100%;
+  }
+
+  64% {
+    -webkit-mask-size: 64% 100%;
+    mask-size: 64% 100%;
+  }
+
+  72% {
+    -webkit-mask-size: 52% 100%;
+    mask-size: 52% 100%;
+  }
+
+  76% {
+    opacity: 0.42;
+    filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.22));
+  }
+
+  78% {
+    -webkit-mask-size: 40% 100%;
+    mask-size: 40% 100%;
+  }
+
+  82% {
+    opacity: 0.36;
+    -webkit-mask-size: 30% 100%;
+    mask-size: 30% 100%;
+  }
+
+  84.5% {
+    opacity: 0.3;
+    -webkit-mask-size: 21% 100%;
+    mask-size: 21% 100%;
+  }
+
+  86% {
+    opacity: 0.22;
+    -webkit-mask-size: 13% 100%;
+    mask-size: 13% 100%;
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.12));
+  }
+
+  87% {
+    -webkit-mask-size: 7% 100%;
+    mask-size: 7% 100%;
+  }
+
+  88%,
+  100% {
+    opacity: 0;
+    -webkit-mask-size: 0% 100%;
+    mask-size: 0% 100%;
+    filter: drop-shadow(0 0 0 rgb(255 255 255 / 0));
+  }
+}
+
+@keyframes rst-shooting-star-head {
+  0%,
+  4% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.82);
+  }
+
+  8%,
+  54% {
+    opacity: 0.56;
+    transform: translateY(-50%) scale(1);
+  }
+
+  85% {
+    opacity: 0.42;
+    box-shadow:
+      0 0 4px 1px rgb(255 255 255 / 0.88),
+      0 0 11px 3px rgb(255 255 255 / 0.28);
+    transform: translateY(-50%) scale(1);
+  }
+
+  90% {
+    opacity: 0.34;
+    transform: translateY(-50%) scale(0.98);
+  }
+
+  92%,
+  92.3% {
+    opacity: 0.28;
+    box-shadow:
+      0 0 3px 1px rgb(255 255 255 / 0.66),
+      0 0 7px 2px rgb(255 255 255 / 0.17);
+    transform: translateY(-50%) scale(0.98);
+  }
+
+  93% {
+    opacity: 0.58;
+    box-shadow:
+      0 0 5px 1px rgb(255 255 255 / 0.94),
+      0 0 13px 4px rgb(255 255 255 / 0.32);
+    transform: translateY(-50%) scale(1.12);
+  }
+
+  93.8% {
+    opacity: 0.24;
+    transform: translateY(-50%) scale(0.92);
+  }
+
+  94.5%,
+  100% {
+    opacity: 0;
+    box-shadow:
+      0 0 2px rgb(255 255 255 / 0.28),
+      0 0 5px rgb(255 255 255 / 0.1);
+    transform: translateY(-50%) scale(0.7);
+  }
+}
+
+@media (max-width: 640px) {
+  .rst-star {
+    --rst-star-active-delay: var(
+      --rst-star-mobile-delay,
+      var(--rst-star-delay, 0s)
+    );
+    width: var(
+      --rst-star-mobile-width,
+      var(--rst-star-width, 360px)
+    );
+  }
+
+  .rst-star[data-rst-hide-on-mobile='true'] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rst-field {
+    display: none;
+  }
+}

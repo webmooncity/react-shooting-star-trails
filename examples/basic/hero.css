@@ -1,0 +1,68 @@
+.shooting-star-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: min(760px, 100svh);
+  overflow: clip;
+  place-items: center;
+  padding: clamp(2rem, 8vw, 7rem);
+  color: #f7f8f5;
+  background:
+    radial-gradient(circle at 65% 35%, #18202d 0, transparent 38%),
+    #050607;
+}
+
+.shooting-star-hero__trails {
+  inset: -12svh 0 -16svh;
+}
+
+.shooting-star-hero__content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 72rem);
+}
+
+.shooting-star-hero__eyebrow {
+  margin: 0 0 1rem;
+  color: #aeb7c5;
+  font: 600 0.75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.16em;
+}
+
+.shooting-star-hero h1 {
+  margin: 0;
+  font: 700 clamp(4rem, 14vw, 11rem) / 0.82 system-ui, sans-serif;
+  letter-spacing: -0.075em;
+}
+
+.shooting-star-hero h1 span {
+  display: block;
+  width: fit-content;
+}
+
+.shooting-star-hero h1 span:last-child {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(247, 248, 245, 0.72);
+}
+
+.shooting-star-hero__summary {
+  max-width: 32rem;
+  margin: 2rem 0 0;
+  color: #aeb7c5;
+  font: 400 1rem/1.7 system-ui, sans-serif;
+}
+
+@media (max-width: 640px) {
+  .shooting-star-hero {
+    min-height: 100svh;
+    padding: 2rem 1.25rem;
+  }
+
+  .shooting-star-hero__trails {
+    inset: -8svh 0 -12svh;
+  }
+
+  .shooting-star-hero h1 {
+    font-size: clamp(3.5rem, 20vw, 6rem);
+  }
+}
