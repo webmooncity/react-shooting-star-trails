@@ -28,6 +28,9 @@ layout updates, server rendering, and `prefers-reduced-motion`.
 
 ## Installation
 
+> This package is not published to npm yet. The command below will become
+> available after a future npm release.
+
 ```bash
 npm install react-shooting-star-trails
 ```
